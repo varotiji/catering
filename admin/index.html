@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Menu - Catering Sri</title>
+    
+    <script>
+        if (sessionStorage.getItem("isLoggedIn") !== "true") {
+            window.location.href = "login.html";
+        }
+    </script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root { --pink-catering: #d63384; --pink-dark: #b82a6e; }
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', sans-serif; }
+        .navbar-admin { background: var(--pink-catering) !important; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .card { border: none; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .btn-pink { background: var(--pink-catering); color: white; border-radius: 8px; border: none; }
+        .btn-pink:hover { background: var(--pink-dark); color: white; }
+        .img-preview { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; }
+        .sticky-form { position: sticky; top: 20px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-admin mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="bi bi-egg-fried me-2"></i> Admin Catering Sri</a>
+            <div class="d-flex">
+                <a href="dashboard.html" class="btn btn-sm btn-outline-light me-2">Dashboard</a>
+                <button onclick="logout()" class="btn btn-sm btn-light text-danger fw-bold">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container pb-5">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="card p-4 sticky-form">
+                    <h5 id="form-title" class="fw-bold mb-3">Tambah Menu</h5>
+                    <hr>
+                    <input type="hidden" id="menu-id"> 
+                    
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Nama Menu</label>
+                        <input type="text" id="nama_menu" class="form-control" placeholder="Misal: Nasi Box Ayam Bakar">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Harga (Rp)</label>
+                        <input type="number" id="harga_menu" class="form-control" placeholder="Contoh: 15000">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Kategori</label>
+                        <select id="kategori" class="form-select">
+                            <option value="Snack">Snack</option>
+                            <option value="Nasi Bok">Nasi Bok</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Foto Menu</label>
+                        <input type="file" id="fileInput" class="form-control mb-2" accept="image/*" onchange="previewImage()">
+                        <textarea id="url_foto" class="form-control d-none"></textarea>
+                        <img id="img-render" class="img-thumbnail d-none w-100" style="height: 150px; object-fit: cover;">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Keterangan Menu</label>
+                        <textarea id="deskripsi" class="form-control" rows="3" placeholder="Isi menu: Nasi, Ayam, Sambal, dll..."></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button onclick="simpanKeFirebase()" id="btn-save" class="btn btn-pink fw-bold">SIMPAN MENU</button>
+                        <button onclick="resetForm()" id="btn-cancel" class="btn btn-secondary btn-sm d-none">Batal</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="card p-4">
+                    <h5 class="fw-bold mb-3">Daftar Menu Catering</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Foto</th>
+                                    <th>Menu</th>
+                                    <th>Harga</th>
+                                    <th>Kategori</th>
+                                    <th class="text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabel-menu"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+
+    <script>
+      const firebaseConfig = {
+    apiKey: "AIzaSyBPMUKcOP1uWDF228mStV6g2Sc7cStlJ8g",
+    authDomain: "catering-wanti.firebaseapp.com",
+    // TAMBAHKAN BARIS DI BAWAH INI:
+    databaseURL: "https://catering-wanti-default-rtdb.asia-southeast1.firebasedatabase.app", 
+    projectId: "catering-wanti",
+    storageBucket: "catering-wanti.firebasestorage.app",
+    messagingSenderId: "1021881088320",
+    appId: "1:1021881088320:web:4ce3b7ec2885cf96ef62a5"
+};
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        function previewImage() {
+            const file = document.getElementById('fileInput').files[0];
+            const reader = new FileReader();
+            reader.onloadend = function() {
+                document.getElementById('url_foto').value = reader.result;
+                const img = document.getElementById('img-render');
+                img.src = reader.result;
+                img.classList.remove('d-none');
+            }
+            if (file) reader.readAsDataURL(file);
+        }
+
+        function simpanKeFirebase() {
+            const id = document.getElementById('menu-id').value;
+            const data = {
+                kegiatan: document.getElementById('nama_menu').value,
+                harga: document.getElementById('harga_menu').value,
+                tahun: document.getElementById('kategori').value,
+                url: document.getElementById('url_foto').value,
+                keterangan: document.getElementById('deskripsi').value
+            };
+
+            if(!data.kegiatan || !data.url || !data.harga) return alert("Nama, Harga, dan Foto wajib diisi!");
+
+            if(id) {
+                db.ref('galeri/' + id).update(data).then(() => { alert("Berhasil diupdate!"); resetForm(); });
+            } else {
+                db.ref('galeri').push(data).then(() => { alert("Berhasil ditambah!"); resetForm(); });
+            }
+        }
+
+        db.ref('galeri').on('value', (snapshot) => {
+            const tbody = document.getElementById('tabel-menu');
+            tbody.innerHTML = "";
+            snapshot.forEach((child) => {
+                const item = child.val();
+                const key = child.key;
+                tbody.innerHTML += `
+                    <tr>
+                        <td><img src="${item.url}" class="img-preview"></td>
+                        <td><strong>${item.kegiatan}</strong><br><small>${item.keterangan}</small></td>
+                        <td>Rp ${Number(item.harga).toLocaleString('id-ID')}</td>
+                        <td><span class="badge ${item.tahun === 'Snack' ? 'bg-info' : 'bg-warning'} text-dark">${item.tahun}</span></td>
+                        <td class="text-center">
+                            <button onclick="siapkanEdit('${key}', '${item.kegiatan}', '${item.tahun}', '${item.keterangan}', '${item.url}', '${item.harga}')" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></button>
+                            <button onclick="hapusMenu('${key}')" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>`;
+            });
+        });
+
+        window.siapkanEdit = function(id, nama, kat, ket, foto, harga) {
+            document.getElementById('form-title').innerText = "Edit Menu";
+            document.getElementById('menu-id').value = id;
+            document.getElementById('nama_menu').value = nama;
+            document.getElementById('harga_menu').value = harga;
+            document.getElementById('kategori').value = kat;
+            document.getElementById('deskripsi').value = ket;
+            document.getElementById('url_foto').value = foto;
+            document.getElementById('img-render').src = foto;
+            document.getElementById('img-render').classList.remove('d-none');
+            document.getElementById('btn-save').innerText = "UPDATE MENU";
+            document.getElementById('btn-cancel').classList.remove('d-none');
+        }
+
+        window.hapusMenu = function(id) {
+            if(confirm("Hapus menu ini?")) db.ref('galeri/' + id).remove();
+        }
+
+        function resetForm() {
+            document.getElementById('form-title').innerText = "Tambah Menu";
+            document.getElementById('menu-id').value = "";
+            document.getElementById('nama_menu').value = "";
+            document.getElementById('harga_menu').value = "";
+            document.getElementById('deskripsi').value = "";
+            document.getElementById('url_foto').value = "";
+            document.getElementById('fileInput').value = "";
+            document.getElementById('img-render').classList.add('d-none');
+            document.getElementById('btn-save').innerText = "SIMPAN MENU";
+            document.getElementById('btn-cancel').classList.add('d-none');
+        }
+
+        function logout() { sessionStorage.clear(); window.location.href = "login.html"; }
+    </script>
+</body>
+</html>

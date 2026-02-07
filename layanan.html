@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan & Reservasi - Catering Sri</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-color: #d63384;
+            --dark-red: #851e3e;
+            --accent-color: #ffc107;
+        }
+
+        body { font-family: 'Montserrat', sans-serif; background-color: #fffaf5; color: #333; }
+        h1, h3, h5 { font-family: 'Playfair Display', serif; }
+        
+        /* Navbar */
+        .navbar { background-color: var(--primary-color) !important; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .navbar-brand img { max-height: 40px; width: auto; border-radius: 50%; background: white; }
+        .nav-link { color: rgba(255,255,255,0.9) !important; font-weight: 600; }
+        .nav-link.active-page { border-bottom: 2px solid var(--accent-color); color: var(--accent-color) !important; }
+
+        /* Hero Mini */
+        .hero-mini { 
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?q=80&w=2070') no-repeat center center/cover; 
+            padding: 100px 0 80px; color: white; text-align: center; 
+        }
+
+        /* Card Service Status */
+        .card-service {
+            border: none; border-radius: 25px; background: white;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08); overflow: hidden;
+            max-width: 550px; margin: -50px auto 40px; position: relative;
+            padding: 40px 30px;
+        }
+        
+        .badge-status { 
+            position: absolute; top: 20px; right: 20px; 
+            padding: 8px 16px; border-radius: 50px; 
+            font-weight: bold; font-size: 0.75rem; text-transform: uppercase; 
+        }
+
+        .icon-box {
+            width: 80px; height: 80px; background: #fff0f6;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; margin: 0 auto 20px;
+            color: var(--primary-color); font-size: 2.5rem;
+        }
+
+        .prosedur-container {
+            max-width: 700px; margin: 0 auto 50px;
+            background: #fff; border-left: 5px solid var(--primary-color);
+            border-radius: 15px; padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .btn-booking { background-color: var(--primary-color); border: none; color: white; transition: 0.3s; }
+        .btn-booking:hover { background-color: var(--dark-red); color: white; transform: translateY(-2px); }
+
+        footer { background-color: var(--dark-red); color: white; padding: 2.5rem 0; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid px-lg-5">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+                <img src="images/catering.png" alt="Logo" class="me-2"> 
+                <span>CATERING SRI</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profil.html">Tentang Kami</a></li>
+                    <li class="nav-item"><a class="nav-link" href="program.html">Kategori</a></li>
+                    <li class="nav-item"><a class="nav-link" href="galeri.html">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link active-page" href="layanan.html">Layanan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="admin/index.html" class="btn btn-warning btn-sm rounded-pill px-4 fw-bold mt-2 mt-lg-0 text-dark">
+                            <i class="bi bi-person-lock me-1"></i> Admin
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-mini">
+        <div class="container" data-aos="fade-up">
+            <h1 class="display-5 fw-bold">Layanan & Reservasi</h1>
+            <p class="lead opacity-75">Informasi ketersediaan slot pesanan dan prosedur pemesanan Catering Sri.</p>
+        </div>
+    </header>
+
+    <section class="container">
+        <div class="card-service text-center" data-aos="zoom-in">
+            <span id="status-slot" class="badge-status bg-secondary text-white shadow-sm">Mengecek...</span>
+            
+            <div class="icon-box shadow-sm">
+                <i class="bi bi-calendar-check"></i>
+            </div>
+            
+            <h3 class="fw-bold mb-3">Slot Pesanan Hari Ini</h3>
+            <p class="text-muted small px-md-4">
+                Kami membatasi jumlah pesanan harian untuk menjaga kualitas rasa dan ketepatan waktu pengiriman masakan Anda.
+            </p>
+            
+            <hr class="my-4 opacity-25">
+            
+            <a href="kontak.html" id="btn-booking" class="btn btn-booking btn-lg w-100 rounded-pill fw-bold shadow-sm">
+                Hubungi Admin
+            </a>
+        </div>
+
+        <div class="prosedur-container" data-aos="fade-up">
+            <h5 class="fw-bold mb-3"><i class="bi bi-clipboard-check-fill text-danger me-2"></i> Prosedur Pemesanan</h5>
+            <ul class="text-muted small mb-0" style="line-height: 1.8;">
+                <li>
+    <p><strong>Cara Pemesanan:</strong> Silakan pilih menu yang tersedia sesuai dengan kebutuhan acara Anda. Setiap menu telah dilengkapi dengan detail dan pilihan yang dapat disesuaikan.</p>
+
+    <p>Setelah menentukan menu, tentukan jumlah pesanan yang diinginkan. Pastikan jumlah yang dipilih sudah sesuai dengan kebutuhan tamu atau peserta acara Anda.</p>
+
+    <p>Langkah terakhir, isi formulir pemesanan yang telah disediakan dengan lengkap dan benar. Tim kami akan segera menghubungi Anda untuk konfirmasi dan proses selanjutnya.</p>
+</li>
+
+            </ul>
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="small opacity-75 mb-0">&copy; 2026 Catering Sri Yogyakarta. Melayani dengan rasa, dimasak dengan cinta.</p>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBPMUKcOP1uWDF228mStV6g2Sc7cStlJ8g",
+            authDomain: "catering-wanti.firebaseapp.com",
+            projectId: "catering-wanti",
+            databaseURL: "https://catering-wanti-default-rtdb.firebaseio.com", // Tambahkan ini jika database tidak muncul
+            storageBucket: "catering-wanti.firebasestorage.app",
+            messagingSenderId: "1021881088320",
+            appId: "1:1021881088320:web:4ce3b7ec2885cf96ef62a5"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Path disesuaikan dengan dashboard admin Anda
+        database.ref('status_operasional/slot').on('value', (snapshot) => {
+            const status = snapshot.val() || "Tersedia";
+            const badge = document.getElementById('status-slot');
+            const btn = document.getElementById('btn-booking');
+            
+            if (status === "Tersedia") {
+                badge.innerText = "Slot Tersedia";
+                badge.className = "badge-status bg-success text-white shadow-sm";
+                btn.className = "btn btn-booking btn-lg w-100 rounded-pill fw-bold shadow-sm";
+                btn.innerText = "Hubungi Admin";
+                btn.href = "kontak.html";
+                btn.style.pointerEvents = "auto";
+                btn.style.opacity = "1";
+            } else {
+                badge.innerText = "Slot Penuh";
+                badge.className = "badge-status bg-danger text-white shadow-sm";
+                btn.className = "btn btn-secondary btn-lg w-100 rounded-pill fw-bold disabled";
+                btn.innerText = "Maaf, Slot Penuh";
+                btn.href = "#";
+                btn.style.pointerEvents = "none";
+                btn.style.opacity = "0.7";
+            }
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script> AOS.init({ duration: 800, once: true }); </script>
+</body>
+</html>

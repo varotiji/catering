@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak & Reservasi - Catering Sri</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #d63384;
+            --dark-red: #851e3e;
+            --accent-color: #ffc107;
+        }
+
+        body { font-family: 'Montserrat', sans-serif; background-color: #fffaf5; }
+        h1, h3 { font-family: 'Playfair Display', serif; }
+        
+        .navbar { background-color: var(--primary-color) !important; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .navbar-brand img { max-height: 40px; width: auto; }
+        
+        .hero-mini { 
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                         url('https://i.pinimg.com/1200x/99/15/11/991511ea65bd6251a87fa0b10657af0b.jpg') center/cover no-repeat;
+            padding: 100px 0 60px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; text-align: center;
+        }
+
+        .contact-card { border: none; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .form-control, .form-select { border-radius: 12px; border: 1px solid #ddd; padding: 12px 20px; }
+        .active-page { border-bottom: 2px solid var(--accent-color); color: var(--accent-color) !important; font-weight: bold; }
+        
+        .btn-wa { background-color: #25d366; color: white; border: none; transition: 0.3s; }
+        .btn-wa:hover { background-color: #128c7e; color: white; transform: scale(1.02); }
+
+        footer { background-color: #2d0a0a; color: white; padding: 3rem 0; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid px-lg-5">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+                <img src="images/catering.png" alt="Logo" class="me-2 rounded-circle" style="width:35px; height:35px; object-fit:cover;"> 
+                <span>CATERING SRI</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profil.html">Tentang Kami</a></li>
+                    <li class="nav-item"><a class="nav-link" href="program.html">Kategori</a></li>
+                    <li class="nav-item"><a class="nav-link" href="galeri.html">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="layanan.html">Layanan</a></li>
+                    <li class="nav-item"><a class="nav-link active-page" href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-mini">
+        <div class="container">
+            <h1 class="fw-bold">Hubungi Kami</h1>
+            <p class="lead opacity-75">Selesaikan pesanan Anda di sini</p>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card contact-card p-4 p-md-5 bg-white">
+                        <h3 class="fw-bold mb-4">Konfirmasi Pesanan</h3>
+                        
+                        <form id="cateringForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small">Nama Pemesan</label>
+                                    <input type="text" id="name" class="form-control" placeholder="Nama Anda" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small">Jenis Acara</label>
+                                    <select id="event" class="form-select">
+                                        <option value="Syukuran/Arisan">Syukuran / Arisan</option>
+                                       
+                                        <option value="Rapat Kantor">Rapat Kantor</option>
+                                        <option value="Lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small">Tanggal Acara</label>
+                                    <input type="date" id="date" class="form-control" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small">Jam Berapa Diantar?</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-clock"></i></span>
+                                        <input type="time" id="jam_pengantaran" class="form-control border-start-0" required>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-bold small">Daftar Menu (Pilihan Anda)</label>
+                                    <textarea id="message" class="form-control" rows="6" placeholder="Pilih menu di Galeri untuk mengisi otomatis..." required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="button" onclick="sendToWhatsApp()" class="btn btn-wa w-100 fw-bold py-3 rounded-pill mt-3 shadow">
+                                        <i class="bi bi-whatsapp me-2"></i> KIRIM KE WHATSAPP ADMIN
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="small opacity-75 mb-0">© 2026 Catering Sri Yogyakarta. Lezat & Terpercaya.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // FUNGSI 1: AMBIL DATA DARI KERANJANG GALERI
+        window.onload = function() {
+            const pesananHalamanLain = localStorage.getItem('pesan_pending');
+            if (pesananHalamanLain) {
+                const inputPesan = document.getElementById('message');
+                if (inputPesan) {
+                    inputPesan.value = pesananHalamanLain;
+                }
+            }
+        }
+
+        // FUNGSI 2: KIRIM DATA KE WHATSAPP
+        function sendToWhatsApp() {
+            const name = document.getElementById('name').value;
+            const event = document.getElementById('event').value;
+            const date = document.getElementById('date').value;
+            const jam = document.getElementById('jam_pengantaran').value; // Mengambil data Jam
+            const message = document.getElementById('message').value;
+            
+            const adminNumber = "6287838485007"; // Nomor Admin baru
+
+            if(name && date && jam && message) {
+                const text = `Halo Catering Sri,%0A%0A*KONFIRMASI PESANAN*%0A--------------------------%0A*Nama:* ${name}%0A*Acara:* ${event}%0A*Tanggal:* ${date}%0A*Jam Pengantaran:* ${jam} WIB%0A%0A*DAFTAR MENU:*%0A${encodeURIComponent(message)}`;
+                const url = `https://wa.me/${adminNumber}?text=${text}`;
+                window.open(url, '_blank');
+            } else {
+                alert("Harap lengkapi Nama, Tanggal, Jam, dan Detail Menu.");
+            }
+        }
+    </script>
+</body>
+</html>

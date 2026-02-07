@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catering Sri - Lezat, Higienis & Terpercaya</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #d63384; 
+            --dark-red: #851e3e;
+            --accent-color: #ffc107;
+        }
+
+        body { font-family: 'Montserrat', sans-serif; background-color: #fffaf5; color: #333; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        
+        /* NAVBAR UNIFORM DESIGN */
+        .navbar { 
+            background-color: var(--primary-color) !important; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2); 
+            padding: 10px 0;
+        }
+        .navbar-brand { color: white !important; font-family: 'Playfair Display', serif; }
+        .navbar-brand img { max-height: 40px; width: auto; border-radius: 50%; background: white; }
+        
+        .nav-link { 
+            color: rgba(255,255,255,0.9) !important; 
+            font-weight: 600; 
+            transition: 0.3s;
+            border-bottom: 2px solid transparent;
+            margin: 0 5px;
+        }
+        .nav-link:hover { color: var(--accent-color) !important; }
+        .nav-link.active-page { 
+            color: var(--accent-color) !important; 
+            border-bottom: 2px solid var(--accent-color); 
+        }
+
+        /* Hero Section */
+        .hero { 
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), 
+                        url('https://images.unsplash.com/photo-1547573854-74d2a71d0826?q=80&w=2070') no-repeat center center/cover; 
+            min-height: 85vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: white; 
+            text-align: center;
+        }
+        .hero h1 { font-size: calc(2.5rem + 2vw); font-weight: 700; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+
+        /* Stats & Cards */
+        .stats { background-color: var(--dark-red); color: white; padding: 4rem 0; }
+        .stat-item h3 { font-size: 3.5rem; font-weight: 700; color: var(--accent-color); margin-bottom: 0; }
+        .card-custom { border: none; border-radius: 20px; transition: 0.4s; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+        .card-custom:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+        .banner-order { background-color: #fce7f3; color: #9d174d; padding: 60px 0; margin-top: 50px; }
+        .btn-pesan { background-color: var(--primary-color); color: white; font-weight: bold; padding: 12px 30px; border-radius: 50px; text-decoration: none; transition: 0.3s; display: inline-block; }
+        .btn-pesan:hover { background-color: var(--dark-red); color: white; transform: scale(1.05); }
+
+        footer { background-color: #2d0a0a; color: white; padding: 4rem 0; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid px-lg-5">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+                <img src="images/catering.png" alt="Logo" class="me-2"> 
+                <span>CATERING SRI</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item">
+                        <a class="nav-link active-page" href="index.html">Beranda</a>
+                    </li>
+                  <li class="nav-item"><a class="nav-link" href="profil.html">Tentang Kami</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="program.html">Kategori</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="galeri.html">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="layanan.html">Layanan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kontak.html">Kontak</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="admin/index.html" class="btn btn-warning btn-sm rounded-pill px-4 fw-bold mt-2 mt-lg-0 text-dark">
+                            <i class="bi bi-person-lock me-1"></i> Admin
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container" data-aos="fade-up">
+            <h1 class="mb-3">Cita Rasa Nusantara di Setiap Hidangan</h1>
+            <p class="lead mb-4 px-lg-5 fs-4">Melayani nasi box, prasmanan, dan nasi tumpeng untuk berbagai acara spesial Anda dengan bahan premium.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="program.html" class="btn btn-warning btn-lg px-4 rounded-pill fw-bold shadow text-dark">Lihat Kategori Menu</a>
+                <a href="galeri.html" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-bold">Pesan Sekarang</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="stats">
+        <div class="container text-center">
+            <div class="row g-4">
+                <div class="col-md-4 stat-item" data-aos="zoom-in"><h3>500+</h3><p class="mb-0 fw-bold">ACARA SUKSES</p></div>
+                <div class="col-md-4 stat-item" data-aos="zoom-in" data-aos-delay="100"><h3>50+</h3><p class="mb-0 fw-bold">VARIAN MENU</p></div>
+                <div class="col-md-4 stat-item" data-aos="zoom-in" data-aos-delay="200"><h3>100%</h3><p class="mb-0 fw-bold">HALAL & HIGIENIS</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="layanan" class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="fw-bold">Kenapa Memilih Catering Sri?</h2>
+                <div style="width: 80px; height: 4px; background: var(--primary-color); margin: 15px auto;"></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card card-custom p-4 text-center bg-white shadow-sm">
+                        <i class="bi bi-egg-fried fs-1 text-danger mb-3"></i>
+                        <h4 class="fw-bold">Bahan Segar</h4>
+                        <p class="text-muted small">Dipilih langsung dari supplier terpercaya setiap harinya untuk menjaga kualitas rasa.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom p-4 text-center bg-white shadow-sm">
+                        <i class="bi bi-truck fs-1 text-success mb-3"></i>
+                        <h4 class="fw-bold">Tepat Waktu</h4>
+                        <p class="text-muted small">Pengantaran armada sendiri untuk memastikan pesanan sampai tepat sebelum acara dimulai.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom p-4 text-center bg-white shadow-sm">
+                        <i class="bi bi-currency-dollar fs-1 text-warning mb-3"></i>
+                        <h4 class="fw-bold">Harga Bersahabat</h4>
+                        <p class="text-muted small">Pilihan paket yang fleksibel dan beragam menyesuaikan budget acara Anda.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="banner-order" data-aos="fade-up">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-3">Punya acara mendadak?</h2>
+            <p class="mb-4">Konsultasikan kebutuhan menu Anda bersama tim profesional kami.</p>
+             <a href="profil.html"  class="btn-pesan shadow"></i>Kenali lebih dekat layanan dan komitmen kami di halaman About.</a>
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            <h5 class="fw-bold mb-4">CATERING SRI</h5>
+            <p class="mb-4">Yogyakarta, Indonesia<br>Lezat • Higienis • Terpercaya</p>
+            <div class="mb-4">
+                <a href="https://www.instagram.com/wantiepratista?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="text-white fs-4 mx-3"><i class="bi bi-instagram"></i></a>
+                <a href="https://www.facebook.com/wanti.pratista" class="text-white fs-4 mx-3"><i class="bi bi-facebook"></i></a>
+                <a href="https://wa.me/6287838485007" class="text-white fs-4 mx-3"><i class="bi bi-whatsapp"></i></a>
+            </div>
+            <p class="small opacity-75">&copy; 2026 Catering Sri. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script> AOS.init({ duration: 1000, once: true }); </script>
+</body>
+</html>
